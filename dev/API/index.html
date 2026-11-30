@@ -1010,6 +1010,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#manage-the-interrupt-of-a-usart-in-the-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage the interrupt of a U(S)ART in the sketch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manage the interrupt of a U(S)ART in the sketch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#enable-hardware-flow-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1022,7 +1050,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_4" class="md-nav__link">
+  <a href="#example_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -3397,6 +3425,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#manage-the-interrupt-of-a-usart-in-the-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage the interrupt of a U(S)ART in the sketch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manage the interrupt of a U(S)ART in the sketch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#enable-hardware-flow-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3409,7 +3465,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_4" class="md-nav__link">
+  <a href="#example_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -3811,6 +3867,39 @@ Require to connect <code>PA0</code> and<code>PB10</code>.</p>
 <p class="admonition-title">Note</p>
 <p>Serial Rx/TX buffer size can be changed, see <a href="../customization/Custom-definitions/">Custom-definitions#serial-rxtx-buffer-size</a></p>
 </div>
+<h5 id="manage-the-interrupt-of-a-usart-in-the-sketch">Manage the interrupt of a U(S)ART in the sketch</h5>
+<p>The core defines the <code>USARTx_IRQHandler()</code> used by <code>Serial</code> and <code>Uart</code>. To manage a U(S)ART peripheral by yourself (e.g. a <code>USART</code> in synchronous mode served by <code>HAL_USART_IRQHandler()</code>) while keeping <code>Serial</code> or another <code>Uart</code> on the other peripherals:</p>
+<ul>
+<li><code>bool uart_attach_irq_handler(USART_TypeDef *instance, void (*handler)(void))</code>: register a function called from the core interrupt handler of <code>instance</code>, instead of the one used by <code>Serial</code>/<code>Uart</code>. Use <code>NULL</code> as <code>handler</code> to unregister. Returns <code>false</code> if the instance is not a supported U(S)ART.</li>
+</ul>
+<p>The registration is by peripheral, so it also works when several U(S)ART share the same interrupt vector: the others are still served by the core.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The sketch has to initialize the peripheral and enable its interrupt in the NVIC. A <code>Serial</code>/<code>Uart</code> using the same peripheral does not receive its interrupts while a handler is registered.</p>
+</div>
+<h6 id="example_4">Example:</h6>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"uart.h"</span>
+
+<span class="n">USART_HandleTypeDef</span><span class="w"> </span><span class="n">husart2</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">usart2_irq</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">HAL_USART_IRQHandler</span><span class="p">(</span><span class="o">&amp;</span><span class="n">husart2</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span><span class="w"> </span><span class="c1">// Serial on another peripheral</span>
+<span class="w">  </span><span class="c1">// ... initialize husart2 with HAL_USART_Init() ...</span>
+<span class="w">  </span><span class="n">uart_attach_irq_handler</span><span class="p">(</span><span class="n">USART2</span><span class="p">,</span><span class="w"> </span><span class="n">usart2_irq</span><span class="p">);</span>
+<span class="w">  </span><span class="n">HAL_NVIC_SetPriority</span><span class="p">(</span><span class="n">USART2_IRQn</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">HAL_NVIC_EnableIRQ</span><span class="p">(</span><span class="n">USART2_IRQn</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A sketch which does not use <code>Serial</code> nor <code>Uart</code> can simply define its own <code>USARTx_IRQHandler()</code>: the core one is then not linked.</p>
+</div>
 <h5 id="enable-hardware-flow-control">Enable hardware flow control</h5>
 <p>Available in core version <strong>2.3.0</strong> or later</p>
 <ul>
@@ -3825,7 +3914,7 @@ Require to connect <code>PA0</code> and<code>PB10</code>.</p>
 <li><code>void setCts(PinName _cts)</code></li>
 <li><code>void setRtsCts(PinName _rts, PinName _cts)</code></li>
 </ul>
-<h6 id="example_4">Example:</h6>
+<h6 id="example_5">Example:</h6>
 <div class="highlight"><pre><span></span><code><span class="c1">// Enable hardware flow control on construction.</span>
 <span class="n">Uart</span><span class="w"> </span><span class="nf">serial</span><span class="p">(</span><span class="n">PA10</span><span class="p">,</span><span class="w"> </span><span class="n">PA9</span><span class="p">,</span><span class="w"> </span><span class="n">PA12</span><span class="p">,</span><span class="w"> </span><span class="n">PA11</span><span class="p">);</span>
 

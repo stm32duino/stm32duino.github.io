@@ -6,6 +6,7 @@ var uart_8h =
     [ "UART_IRQ_SUBPRIO", "uart_8h.html#af66167480a922a58f4161c8f2a19a45b", null ],
     [ "serial_rx_active", "uart_8h.html#afce7267eb359318fc295b77755c65034", null ],
     [ "serial_tx_active", "uart_8h.html#afc2a12a598763beb4014985158204ca2", null ],
+    [ "uart_attach_irq_handler", "uart_8h.html#a331602c56aa80c06aabc52c9b9fad6b7", null ],
     [ "uart_attach_rx_callback", "uart_8h.html#a4829f47f0d4ce7e8a3c9fbe1bd9d1686", null ],
     [ "uart_attach_tx_callback", "uart_8h.html#a70c66b2ba443bd09a5ccf294516ec4dd", null ],
     [ "uart_debug_write", "uart_8h.html#aee883c6495a62b08cd1d003586232fc8", null ],

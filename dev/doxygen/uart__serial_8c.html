@@ -116,6 +116,12 @@ $(function(){initNavTree('uart__serial_8c.html','',''); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a26df8eef619d01f6f06a73d633ff64c4" id="r_a26df8eef619d01f6f06a73d633ff64c4"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26df8eef619d01f6f06a73d633ff64c4">uart_instance_index</a> (USART_TypeDef *instance)</td></tr>
+<tr class="memdesc:a26df8eef619d01f6f06a73d633ff64c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of a U(S)ART instance in the internal handlers table.  <br /></td></tr>
+<tr class="memitem:a331602c56aa80c06aabc52c9b9fad6b7" id="r_a331602c56aa80c06aabc52c9b9fad6b7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a331602c56aa80c06aabc52c9b9fad6b7">uart_attach_irq_handler</a> (USART_TypeDef *instance, void(*handler)(void))</td></tr>
+<tr class="memdesc:a331602c56aa80c06aabc52c9b9fad6b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a handler called by the core IRQ handler of a U(S)ART instead of HAL_UART_IRQHandler().  <br /></td></tr>
+<tr class="memitem:a2f4419d792225a8b6ad521043213b917" id="r_a2f4419d792225a8b6ad521043213b917"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f4419d792225a8b6ad521043213b917">uart_irq_dispatch</a> (uint8_t index)</td></tr>
+<tr class="memdesc:a2f4419d792225a8b6ad521043213b917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serve the interrupt of a U(S)ART: the handler registered with <a class="el" href="#a331602c56aa80c06aabc52c9b9fad6b7" title="Register a handler called by the core IRQ handler of a U(S)ART instead of HAL_UART_IRQHandler().">uart_attach_irq_handler()</a> if any, otherwise the HAL handler if the instance is used by a HardwareSerial.  <br /></td></tr>
 <tr class="memitem:afce7267eb359318fc295b77755c65034" id="r_afce7267eb359318fc295b77755c65034"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afce7267eb359318fc295b77755c65034">serial_rx_active</a> (serial_t *obj)</td></tr>
 <tr class="memdesc:afce7267eb359318fc295b77755c65034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine if the serial peripheral is already in use for RX.  <br /></td></tr>
 <tr class="memitem:ada55e1cc29b02c0a8169983e987de666" id="r_ada55e1cc29b02c0a8169983e987de666"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada55e1cc29b02c0a8169983e987de666">uart_getc</a> (serial_t *obj, unsigned char *c)</td></tr>
@@ -136,6 +142,11 @@ Functions</h2></td></tr>
 <tr class="memdesc:a0e0456ea96d55db31de947fb3e954f18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error callback from UART: clear the error flag and restart the reception.  <br /></td></tr>
 <tr class="memitem:a44d09cdf66fec468d956c64a23f61856" id="r_a44d09cdf66fec468d956c64a23f61856"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44d09cdf66fec468d956c64a23f61856">HAL_UARTEx_WakeupCallback</a> (UART_HandleTypeDef *huart)</td></tr>
 <tr class="memdesc:a44d09cdf66fec468d956c64a23f61856"><td class="mdescLeft">&#160;</td><td class="mdescRight">HAL UART wakeup callback: restart the reception.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a3ddadde180a217405d96ed1118f46fe2" id="r_a3ddadde180a217405d96ed1118f46fe2"><td class="memItemLeft" align="right" valign="top"><a id="a3ddadde180a217405d96ed1118f46fe2" name="a3ddadde180a217405d96ed1118f46fe2"></a>
+static void(*&#160;</td><td class="memItemRight" valign="bottom"><b>uart_irq_hooks</b> [UART_NUM])(void) = {NULL}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interrupt driven part of the U(S)ART driver, used by HardwareSerial: reception and transmission, HAL callbacks and IRQ handlers. </p>
@@ -266,6 +277,40 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Non-zero if the RX transaction is ongoing, 0 otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a331602c56aa80c06aabc52c9b9fad6b7" name="a331602c56aa80c06aabc52c9b9fad6b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331602c56aa80c06aabc52c9b9fad6b7">&#9670;&#160;</a></span>uart_attach_irq_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool uart_attach_irq_handler </td>
+          <td>(</td>
+          <td class="paramtype">USART_TypeDef *</td>          <td class="paramname"><span class="paramname"><em>instance</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*</td>          <td class="paramname"><span class="paramname"><em>handler&#160;</em></span>)(void)&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a handler called by the core IRQ handler of a U(S)ART instead of HAL_UART_IRQHandler(). </p>
+<p>Allows the sketch to manage an instance itself (e.g. a USART in synchronous mode with HAL_USART_IRQHandler()) while the other instances stay available to HardwareSerial, even when they share the same interrupt vector. The sketch is responsible for the initialization of the peripheral and of its NVIC interrupt. </p><dl class="section note"><dt>Note</dt><dd>The handler has priority over a HardwareSerial using the same instance, which then does not receive its interrupts. </dd>
+<dd>
+The registration links the interrupt driven part of the UART driver (USARTx_IRQHandler()). </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">instance</td><td>U(S)ART instance, e.g. USART2. </td></tr>
+    <tr><td class="paramname">handler</td><td>Function called from the interrupt handler, NULL to unregister. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false if the instance is not a supported U(S)ART. </dd></dl>
 
 </div>
 </div>
@@ -419,6 +464,73 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if obj is NULL or a reception is ongoing. </dd></dl>
+
+</div>
+</div>
+<a id="a26df8eef619d01f6f06a73d633ff64c4" name="a26df8eef619d01f6f06a73d633ff64c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26df8eef619d01f6f06a73d633ff64c4">&#9670;&#160;</a></span>uart_instance_index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t uart_instance_index </td>
+          <td>(</td>
+          <td class="paramtype">USART_TypeDef *</td>          <td class="paramname"><span class="paramname"><em>instance</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Index of a U(S)ART instance in the internal handlers table. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">instance</td><td>U(S)ART instance </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The index, UART_NUM if the instance is not supported </dd></dl>
+
+</div>
+</div>
+<a id="a2f4419d792225a8b6ad521043213b917" name="a2f4419d792225a8b6ad521043213b917"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f4419d792225a8b6ad521043213b917">&#9670;&#160;</a></span>uart_irq_dispatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void uart_irq_dispatch </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Serve the interrupt of a U(S)ART: the handler registered with <a class="el" href="#a331602c56aa80c06aabc52c9b9fad6b7" title="Register a handler called by the core IRQ handler of a U(S)ART instead of HAL_UART_IRQHandler().">uart_attach_irq_handler()</a> if any, otherwise the HAL handler if the instance is used by a HardwareSerial. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>Index of the instance in the internal handlers table </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

@@ -158,6 +158,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ac1a5b8602fc708a2ff8ff423fcbcb0d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable the transmitter for half-duplex mode (when pin_rx is NC).  <br /></td></tr>
 <tr class="memitem:a74ea62373e02c83a6e8913271638cb0f" id="r_a74ea62373e02c83a6e8913271638cb0f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74ea62373e02c83a6e8913271638cb0f">uart_enable_rx</a> (serial_t *obj)</td></tr>
 <tr class="memdesc:a74ea62373e02c83a6e8913271638cb0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable the receiver for half-duplex mode (when pin_rx is NC).  <br /></td></tr>
+<tr class="memitem:a331602c56aa80c06aabc52c9b9fad6b7" id="r_a331602c56aa80c06aabc52c9b9fad6b7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a331602c56aa80c06aabc52c9b9fad6b7">uart_attach_irq_handler</a> (USART_TypeDef *instance, void(*handler)(void))</td></tr>
+<tr class="memdesc:a331602c56aa80c06aabc52c9b9fad6b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a handler called by the core IRQ handler of a U(S)ART instead of HAL_UART_IRQHandler().  <br /></td></tr>
 <tr class="memitem:aee883c6495a62b08cd1d003586232fc8" id="r_aee883c6495a62b08cd1d003586232fc8"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee883c6495a62b08cd1d003586232fc8">uart_debug_write</a> (uint8_t *data, uint32_t size)</td></tr>
 <tr class="memdesc:aee883c6495a62b08cd1d003586232fc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write data on the UART, used by printf for debug only (syscalls).  <br /></td></tr>
 </table>
@@ -222,6 +224,40 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Non-zero if the TX transaction is ongoing, 0 otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a331602c56aa80c06aabc52c9b9fad6b7" name="a331602c56aa80c06aabc52c9b9fad6b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331602c56aa80c06aabc52c9b9fad6b7">&#9670;&#160;</a></span>uart_attach_irq_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool uart_attach_irq_handler </td>
+          <td>(</td>
+          <td class="paramtype">USART_TypeDef *</td>          <td class="paramname"><span class="paramname"><em>instance</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*</td>          <td class="paramname"><span class="paramname"><em>handler&#160;</em></span>)(void)&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a handler called by the core IRQ handler of a U(S)ART instead of HAL_UART_IRQHandler(). </p>
+<p>Allows the sketch to manage an instance itself (e.g. a USART in synchronous mode with HAL_USART_IRQHandler()) while the other instances stay available to HardwareSerial, even when they share the same interrupt vector. The sketch is responsible for the initialization of the peripheral and of its NVIC interrupt. </p><dl class="section note"><dt>Note</dt><dd>The handler has priority over a HardwareSerial using the same instance, which then does not receive its interrupts. </dd>
+<dd>
+The registration links the interrupt driven part of the UART driver (USARTx_IRQHandler()). </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">instance</td><td>U(S)ART instance, e.g. USART2. </td></tr>
+    <tr><td class="paramname">handler</td><td>Function called from the interrupt handler, NULL to unregister. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false if the instance is not a supported U(S)ART. </dd></dl>
 
 </div>
 </div>
