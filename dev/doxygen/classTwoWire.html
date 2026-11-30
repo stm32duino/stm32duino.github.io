@@ -147,8 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adcaa8403e63f6beaffdcd484e0aa7f2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the TWI interface as master.  <br /></td></tr>
 <tr class="memitem:a128ac7d3924543e845183d100982c0de" id="r_a128ac7d3924543e845183d100982c0de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a128ac7d3924543e845183d100982c0de">begin</a> (pin_size_t sda, pin_size_t scl)</td></tr>
 <tr class="memdesc:a128ac7d3924543e845183d100982c0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the TWI interface as master using the given pins.  <br /></td></tr>
-<tr class="memitem:a604b9db69a1cd260b06c1e280961c9e8" id="r_a604b9db69a1cd260b06c1e280961c9e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a604b9db69a1cd260b06c1e280961c9e8">begin</a> (uint8_t address, bool generalCall=false, bool NoStretchMode=false)</td></tr>
-<tr class="memdesc:a604b9db69a1cd260b06c1e280961c9e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the TWI interface as master or slave.  <br /></td></tr>
+<tr class="memitem:a5617208626f8d3bfe70d8033cf34fa0b" id="r_a5617208626f8d3bfe70d8033cf34fa0b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5617208626f8d3bfe70d8033cf34fa0b">begin</a> (uint8_t address, bool generalCall, bool NoStretchMode)</td></tr>
+<tr class="memdesc:a5617208626f8d3bfe70d8033cf34fa0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the TWI interface as master or slave.  <br /></td></tr>
 <tr class="memitem:a1949be5f6a0c2db07672489cd0948661" id="r_a1949be5f6a0c2db07672489cd0948661"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1949be5f6a0c2db07672489cd0948661">begin</a> (int address, bool generalCall=false, bool NoStretchMode=false)</td></tr>
 <tr class="memdesc:a1949be5f6a0c2db07672489cd0948661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the TWI interface as master or slave.  <br /></td></tr>
 <tr class="memitem:af802d347da75eefe6e9f75a59fae6ee9" id="r_af802d347da75eefe6e9f75a59fae6ee9"><td class="memItemLeft" align="right" valign="top"><a id="af802d347da75eefe6e9f75a59fae6ee9" name="af802d347da75eefe6e9f75a59fae6ee9"></a>
@@ -393,8 +393,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> (void) over
 
 </div>
 </div>
-<a id="a604b9db69a1cd260b06c1e280961c9e8" name="a604b9db69a1cd260b06c1e280961c9e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a604b9db69a1cd260b06c1e280961c9e8">&#9670;&#160;</a></span>begin() <span class="overload">[5/5]</span></h2>
+<a id="a5617208626f8d3bfe70d8033cf34fa0b" name="a5617208626f8d3bfe70d8033cf34fa0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5617208626f8d3bfe70d8033cf34fa0b">&#9670;&#160;</a></span>begin() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -407,12 +407,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> (void) over
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>generalCall</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>generalCall</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>NoStretchMode</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>NoStretchMode</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -421,8 +421,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> (void) over
 <p>The reserved address 0x01 initializes the interface as master, any other address initializes it as slave using this address. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">address</td><td>7-bit own address for slave mode, 0x01 for master mode. </td></tr>
-    <tr><td class="paramname">generalCall</td><td>true to enable the general call address. Default: false. </td></tr>
-    <tr><td class="paramname">NoStretchMode</td><td>true to disable clock stretching. Default: false. </td></tr>
+    <tr><td class="paramname">generalCall</td><td>true to enable the general call address. </td></tr>
+    <tr><td class="paramname">NoStretchMode</td><td>true to disable clock stretching. </td></tr>
   </table>
   </dd>
 </dl>

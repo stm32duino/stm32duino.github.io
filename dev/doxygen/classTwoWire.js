@@ -10,7 +10,7 @@ var classTwoWire =
     [ "begin", "classTwoWire.html#a1949be5f6a0c2db07672489cd0948661", null ],
     [ "begin", "classTwoWire.html#a128ac7d3924543e845183d100982c0de", null ],
     [ "begin", "classTwoWire.html#a167a9b65668d5cc370c1fd48f1337403", null ],
-    [ "begin", "classTwoWire.html#a604b9db69a1cd260b06c1e280961c9e8", null ],
+    [ "begin", "classTwoWire.html#a5617208626f8d3bfe70d8033cf34fa0b", null ],
     [ "beginTransmission", "classTwoWire.html#a4435b647886cbd3edb91a5353809c339", null ],
     [ "beginTransmission", "classTwoWire.html#a309992ae08566db44404a3c62f8754f5", null ],
     [ "end", "classTwoWire.html#a4ee81994b51e5d3de144a9957f035ff9", null ],

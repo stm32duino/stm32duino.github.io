@@ -58,7 +58,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "Arduino_8h.html",
-"classTwoWire.html#a586cbdcad2958a65fdd085c9e9fe428f",
+"classTwoWire.html#a5617208626f8d3bfe70d8033cf34fa0b",
 "globals_m.html",
 "group__STM32WB0x__System__Private__Defines.html",
 "stm32f0xx__hal__conf__default_8h.html#a7bbb9d19e5189a6ccd0fb6fa6177d20d",

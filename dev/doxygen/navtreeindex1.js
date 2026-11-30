@@ -1,10 +1,10 @@
 var NAVTREEINDEX1 =
 {
+"classTwoWire.html#a5617208626f8d3bfe70d8033cf34fa0b":[2,0,24,10],
 "classTwoWire.html#a586cbdcad2958a65fdd085c9e9fe428f":[2,0,24,4],
 "classTwoWire.html#a5a1550ae46107df4d91034c79915c9af":[2,0,24,2],
 "classTwoWire.html#a5b4aec9a037746123d1e4a4e2ec01a96":[2,0,24,3],
 "classTwoWire.html#a5e1f9daee2204673770fa921e3baa150":[2,0,24,31],
-"classTwoWire.html#a604b9db69a1cd260b06c1e280961c9e8":[2,0,24,10],
 "classTwoWire.html#a6742241ed106c84a064b0930bd49ab8e":[2,0,24,23],
 "classTwoWire.html#a7151d0e9006694d7e8d89c1b3f44c0b3":[2,0,24,14],
 "classTwoWire.html#a7565840942e690b8a6dffe60e8f5aa80":[2,0,24,18],

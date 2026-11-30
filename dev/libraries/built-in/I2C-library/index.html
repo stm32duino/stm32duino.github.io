@@ -3142,14 +3142,18 @@ You can also enable/disable the internal pull-ups with the second parameter of S
 </code></pre></div>
 <h3 id="enable-general-call-mode">Enable general call mode</h3>
 <p>Available in core version greater than <strong>1.5.0</strong></p>
-<p>Adding <code>true</code> as last parameters of the 3 <code>Wire::begin()</code> methods will enable the general call mode otherwise <code>false</code> per default:</p>
+<p>Adding <code>true</code> as last parameters of the <code>Wire::begin()</code> methods will enable the general call mode otherwise <code>false</code> per default:</p>
 <ul>
-<li><code>void begin(bool generalCall = false)</code></li>
-<li><code>void begin(uint8_t, bool generalCall = false)</code></li>
-<li><code>void begin(int, bool generalCall = false)</code></li>
+<li><code>void begin(bool generalCall)</code></li>
+<li><code>void begin(uint8_t address)</code> (general call disabled)</li>
+<li><code>void begin(uint8_t address, bool generalCall, bool NoStretchMode)</code></li>
+<li><code>void begin(int address, bool generalCall = false, bool NoStretchMode = false)</code></li>
 </ul>
+<p><code>NoStretchMode</code> set to <code>true</code> disables the clock stretching (slave mode).</p>
+<p>A <code>uint8_t</code> address with only the <code>generalCall</code> parameter (<code>Wire.begin(addr, true);</code>) is handled by the <code>int</code> overload.</p>
 <h4 id="example_1">Example</h4>
-<p><code>Wire.begin(true);</code> or <code>Wire.begin(0x70,true);</code></p>
+<p><code>Wire.begin(true);</code> or <code>Wire.begin(0x70,true);</code>
+<code>Wire.begin(true);</code> or <code>Wire.begin(0x70,true);</code></p>
 <h2 id="i2c-buffer-management">I2C buffer management</h2>
 <p>By default, I2C buffers are aligned with the Arduino API at <strong>32 bytes</strong>. Transfers of up to <strong>255 bytes</strong> are also possible:</p>
 <ul>
