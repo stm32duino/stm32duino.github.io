@@ -3110,8 +3110,10 @@ python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="
 </table>
 <h3 id="comment-conventions">Comment conventions</h3>
 <ul>
-<li>API contracts (<code>@brief</code>, <code>@param</code>, <code>@return</code>, <code>@note</code>) are written in the header files. Do not duplicate them in the source file.</li>
-<li>Static and source-only functions are documented directly above their definition in the <code>.c</code>/<code>.cpp</code> file.</li>
+<li>Put public API contracts in header files (<code>.h</code> / <code>.hpp</code>): <code>@brief</code>, <code>@param</code>, <code>@return</code> or <code>@retval</code>, applicable <code>@throw</code> / <code>@throws</code>, and usage notes. Keep headers focused on behavior and usage, not implementation details.</li>
+<li>Put implementation details, algorithm steps, and ordinary code comments in source files (<code>.c</code> / <code>.cpp</code>); do not duplicate a header's Doxygen block in the source.</li>
+<li>Document static or otherwise source-only functions directly above their definition in the <code>.c</code>/<code>.cpp</code> file.</li>
+<li>Keep parameter names consistent between header declarations and source definitions.</li>
 <li>The ST HAL, LL and CMSIS drivers (<code>system/Drivers</code>), the middlewares (<code>system/Middlewares</code>) and <code>cores/arduino/api</code> (ArduinoCore-API) are excluded from the reference.</li>
 <li>Only documented items are listed (<code>EXTRACT_ALL = NO</code>).</li>
 <li>Code under a guard such as <code>HAL_TIM_MODULE_ENABLED</code> is only documented if the macro is listed in <code>PREDEFINED</code> in <code>doxygen/Doxyfile</code>. Add the macro there when a new guard hides documented code.</li>
