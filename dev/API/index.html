@@ -784,6 +784,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#critical-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical section
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Critical section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -837,7 +865,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_1" class="md-nav__link">
+  <a href="#example_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example
@@ -909,7 +937,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_2" class="md-nav__link">
+  <a href="#example_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example
@@ -966,7 +994,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_3" class="md-nav__link">
+  <a href="#example_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -1022,7 +1050,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_4" class="md-nav__link">
+  <a href="#example_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -1050,7 +1078,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_5" class="md-nav__link">
+  <a href="#example_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -3199,6 +3227,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#critical-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical section
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Critical section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3252,7 +3308,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_1" class="md-nav__link">
+  <a href="#example_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example
@@ -3324,7 +3380,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_2" class="md-nav__link">
+  <a href="#example_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example
@@ -3381,7 +3437,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_3" class="md-nav__link">
+  <a href="#example_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -3437,7 +3493,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_4" class="md-nav__link">
+  <a href="#example_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -3465,7 +3521,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example_5" class="md-nav__link">
+  <a href="#example_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Example:
@@ -3618,6 +3674,43 @@ the sketch.</p>
 <p>By default, the core callback feature is disabled, to enable it <code>CORE_CALLBACK</code> must be defined.</p>
 </div>
 <p><a href="../customization/Customize-build-options-using-build_opt.h/"><code>build_opt.h</code></a> can be used to define it by adding <code>-DCORE_CALLBACK</code>.</p>
+<h3 id="critical-section">Critical section</h3>
+<p><a href="https://github.com/stm32duino/Arduino_Core_STM32/blob/main/libraries/SrcWrapper/inc/stm32_def.h"><code>stm32_def.h</code></a> provides two helpers to enter and exit a short critical section by masking the interrupts (PRIMASK):</p>
+<ul>
+<li>
+<p><code>uint32_t core_critical_enter(void)</code>: save the PRIMASK value then disable the interrupts
+<em>Returns</em> the previous PRIMASK value, to be given to <code>core_critical_exit()</code></p>
+</li>
+<li>
+<p><code>void core_critical_exit(uint32_t primask)</code>: restore the PRIMASK value
+<em>Params</em> <code>primask</code> value returned by <code>core_critical_enter()</code></p>
+</li>
+</ul>
+<p>The core uses them to protect the read-modify-write of registers shared by several peripherals, like the RCC clock enable and reset registers (<code>__HAL_RCC_xxx_CLK_ENABLE()</code>, <code>__HAL_RCC_xxx_FORCE_RESET()</code>, ...). Without protection, an interrupt or an RTOS task switch updating another bit of the same register between the read and the write back makes that update silently lost.
+Use them the same way when a sketch or a library enables a peripheral clock or resets a peripheral while interrupts or several tasks can do the same.</p>
+<p>Sections can be nested, as the previous PRIMASK value is restored. Keep them short: only register accesses, no wait on <code>HAL_GetTick()</code>, no <code>delay()</code>, no ready flag loop, no <code>Serial</code> output.</p>
+<h4 id="example_1">Example</h4>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">primask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">core_critical_enter</span><span class="p">();</span>
+<span class="n">__HAL_RCC_SPI2_CLK_ENABLE</span><span class="p">();</span>
+<span class="n">__HAL_RCC_SPI2_FORCE_RESET</span><span class="p">();</span>
+<span class="n">__HAL_RCC_SPI2_RELEASE_RESET</span><span class="p">();</span>
+<span class="n">core_critical_exit</span><span class="p">(</span><span class="n">primask</span><span class="p">);</span>
+</code></pre></div>
+<p>A library which also supports older core versions can check <code>CORE_CRITICAL_SECTION</code>, defined when these helpers are available:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#if !defined(CORE_CRITICAL_SECTION)</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">core_critical_enter</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">primask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__get_PRIMASK</span><span class="p">();</span>
+<span class="w">  </span><span class="n">__disable_irq</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">primask</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">core_critical_exit</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">primask</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">__set_PRIMASK</span><span class="p">(</span><span class="n">primask</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+</code></pre></div>
 <h2 id="stm32-extensions">STM32 extensions</h2>
 <h3 id="analog">Analog</h3>
 <h4 id="analogwrite-dac-pwm-or-gpio">analogWrite: DAC, PWM or GPIO</h4>
@@ -3634,7 +3727,7 @@ As each pin has not the same capabilities, it uses the best way:</p>
 <p class="admonition-title">Note</p>
 <p>frequency is common to all channels of a specified timer, setting the frequency for one channel will impact all others of the same timer.</p>
 </div>
-<h5 id="example_1">Example</h5>
+<h5 id="example_2">Example</h5>
 <div class="highlight"><pre><span></span><code><span class="w">  </span><span class="c1">// Assuming Ax pins have PWM capabilities and use a different Timer.</span>
 <span class="w">  </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">A1</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">);</span><span class="w"> </span><span class="c1">// Start PWM on A1, at 1000 Hz with 50% duty cycle</span>
 <span class="w">  </span><span class="n">analogWriteFrequency</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span><span class="w"> </span><span class="c1">// Set PWM period to 2000 Hz instead of 1000</span>
@@ -3678,7 +3771,7 @@ using one of the below options:</p>
 <li><code>ADC_SAMPLINGTIME_INTERNAL</code>: set this to the desired ADC sample time.</li>
 </ul>
 <p><code>ADC_SAMPLINGTIME</code> and <code>ADC_CLOCK_DIV</code> could also be redefined by the variant or using <a href="../customization/Customize-build-options-using-build_opt.h/"><code>build_opt.h</code></a>.</p>
-<h5 id="example_2">Example</h5>
+<h5 id="example_3">Example</h5>
 <p>An example that reads and converts the three internal channels and A0 is provided by the <a href="https://github.com/stm32duino/STM32Examples">STM32Examples</a> library:
 <a href="https://github.com/stm32duino/STM32Examples/blob/main/examples/Peripherals/ADC/Internal_channels/Internal_channels.ino">Internal_channels</a></p>
 <div class="admonition warning">
@@ -3747,7 +3840,7 @@ using one of the below options:</p>
 <p class="admonition-title">Warning</p>
 <p>Have to be called before <code>begin()</code>.</p>
 </div>
-<h6 id="example_3">Example:</h6>
+<h6 id="example_4">Example:</h6>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">setRx</span><span class="p">(</span><span class="n">PG_9</span><span class="p">);</span><span class="w"> </span><span class="c1">// using pin name PY_n</span>
 <span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">setTx</span><span class="p">(</span><span class="n">PG14</span><span class="p">);</span><span class="w"> </span><span class="c1">// using pin number PYn</span>
 <span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
@@ -3877,7 +3970,7 @@ Require to connect <code>PA0</code> and<code>PB10</code>.</p>
 <p class="admonition-title">Warning</p>
 <p>The sketch has to initialize the peripheral and enable its interrupt in the NVIC. A <code>Serial</code>/<code>Uart</code> using the same peripheral does not receive its interrupts while a handler is registered.</p>
 </div>
-<h6 id="example_4">Example:</h6>
+<h6 id="example_5">Example:</h6>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"uart.h"</span>
 
 <span class="n">USART_HandleTypeDef</span><span class="w"> </span><span class="n">husart2</span><span class="p">;</span>
@@ -3914,7 +4007,7 @@ Require to connect <code>PA0</code> and<code>PB10</code>.</p>
 <li><code>void setCts(PinName _cts)</code></li>
 <li><code>void setRtsCts(PinName _rts, PinName _cts)</code></li>
 </ul>
-<h6 id="example_5">Example:</h6>
+<h6 id="example_6">Example:</h6>
 <div class="highlight"><pre><span></span><code><span class="c1">// Enable hardware flow control on construction.</span>
 <span class="n">Uart</span><span class="w"> </span><span class="nf">serial</span><span class="p">(</span><span class="n">PA10</span><span class="p">,</span><span class="w"> </span><span class="n">PA9</span><span class="p">,</span><span class="w"> </span><span class="n">PA12</span><span class="p">,</span><span class="w"> </span><span class="n">PA11</span><span class="p">);</span>
 
