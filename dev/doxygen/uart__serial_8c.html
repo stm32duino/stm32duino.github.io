@@ -125,7 +125,7 @@ Functions</h2></td></tr>
 <tr class="memitem:afce7267eb359318fc295b77755c65034" id="r_afce7267eb359318fc295b77755c65034"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afce7267eb359318fc295b77755c65034">serial_rx_active</a> (serial_t *obj)</td></tr>
 <tr class="memdesc:afce7267eb359318fc295b77755c65034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine if the serial peripheral is already in use for RX.  <br /></td></tr>
 <tr class="memitem:ada55e1cc29b02c0a8169983e987de666" id="r_ada55e1cc29b02c0a8169983e987de666"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada55e1cc29b02c0a8169983e987de666">uart_getc</a> (serial_t *obj, unsigned char *c)</td></tr>
-<tr class="memdesc:ada55e1cc29b02c0a8169983e987de666"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the UART interface for low power operation: select HSI (LSE on STM32WB0x) as the source clock of the low power wakeup and enable the wakeup EXTI line when available.  <br /></td></tr>
+<tr class="memdesc:ada55e1cc29b02c0a8169983e987de666"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the UART interface for low power operation: select HSI (HSIK with HAL v2, LSE on STM32WB0x) as the source clock of the low power wakeup and enable the wakeup EXTI line when available.  <br /></td></tr>
 <tr class="memitem:a4829f47f0d4ce7e8a3c9fbe1bd9d1686" id="r_a4829f47f0d4ce7e8a3c9fbe1bd9d1686"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4829f47f0d4ce7e8a3c9fbe1bd9d1686">uart_attach_rx_callback</a> (serial_t *obj, void(*callback)(serial_t *))</td></tr>
 <tr class="memdesc:a4829f47f0d4ce7e8a3c9fbe1bd9d1686"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begin an asynchronous RX transfer (enable interrupt for data collecting).  <br /></td></tr>
 <tr class="memitem:a70c66b2ba443bd09a5ccf294516ec4dd" id="r_a70c66b2ba443bd09a5ccf294516ec4dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70c66b2ba443bd09a5ccf294516ec4dd">uart_attach_tx_callback</a> (serial_t *obj, int(*callback)(serial_t *), size_t size)</td></tr>
@@ -449,7 +449,7 @@ The registration links the interrupt driven part of the UART driver (USARTx_IRQH
       </table>
 </div><div class="memdoc">
 
-<p>Configure the UART interface for low power operation: select HSI (LSE on STM32WB0x) as the source clock of the low power wakeup and enable the wakeup EXTI line when available. </p>
+<p>Configure the UART interface for low power operation: select HSI (HSIK with HAL v2, LSE on STM32WB0x) as the source clock of the low power wakeup and enable the wakeup EXTI line when available. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">obj</td><td>Pointer to serial_t structure.</td></tr>
