@@ -64,12 +64,10 @@ var searchData=
   ['constants_61',['HAL Conf Constants',['../group__HAL__Conf__Exported__Constants.html',1,'']]],
   ['control_62',['Control',['../struct__USBD__CDC__Itf.html#a6f2acd114a9c9ead06b62053fd207774',1,'_USBD_CDC_Itf']]],
   ['core_20api_20reference_63',['STM32 core API reference',['../index.html',1,'']]],
-  ['core_5fcallback_2ec_64',['core_callback.c',['../core__callback_8c.html',1,'']]],
-  ['core_5fcallback_2eh_65',['core_callback.h',['../core__callback_8h.html',1,'']]],
-  ['core_5fdebug_66',['core_debug',['../core__debug_8c.html#a07a27e6b0b3d3fd0e63ee825c2902683',1,'core_debug(const char *format,...):&#160;core_debug.h'],['../core__debug_8h.html#a07a27e6b0b3d3fd0e63ee825c2902683',1,'core_debug(const char *format,...):&#160;core_debug.h']]],
-  ['core_5fdebug_2ec_67',['core_debug.c',['../core__debug_8c.html',1,'']]],
-  ['core_5fdebug_2eh_68',['core_debug.h',['../core__debug_8h.html',1,'']]],
-  ['cpucontextrestore_69',['CPUcontextRestore',['../group__STM32WB0x__System__Private__FunctionPrototypes.html#gae9b3904e0416186c5a0b77a7ab4de3fc',1,'CPUcontextRestore(void):&#160;system_stm32wb0x.c'],['../group__STM32WL3x__System__Private__FunctionPrototypes.html#gae9b3904e0416186c5a0b77a7ab4de3fc',1,'CPUcontextRestore(void):&#160;system_stm32wl3x.c']]],
-  ['csi_5fvalue_70',['CSI_VALUE',['../stm32h7xx__hal__conf__default_8h.html#a4dcbff36a4b1cfd045c01d59084255d0',1,'stm32h7xx_hal_conf_default.h']]],
-  ['cyan_71',['CYAN',['../classRGB__LED__TLC59731.html#a3d2a4b94806e0201cf7cfe3b14094258',1,'RGB_LED_TLC59731']]]
+  ['core_5fdebug_64',['core_debug',['../core__debug_8c.html#a07a27e6b0b3d3fd0e63ee825c2902683',1,'core_debug(const char *format,...):&#160;core_debug.h'],['../core__debug_8h.html#a07a27e6b0b3d3fd0e63ee825c2902683',1,'core_debug(const char *format,...):&#160;core_debug.h']]],
+  ['core_5fdebug_2ec_65',['core_debug.c',['../core__debug_8c.html',1,'']]],
+  ['core_5fdebug_2eh_66',['core_debug.h',['../core__debug_8h.html',1,'']]],
+  ['cpucontextrestore_67',['CPUcontextRestore',['../group__STM32WB0x__System__Private__FunctionPrototypes.html#gae9b3904e0416186c5a0b77a7ab4de3fc',1,'CPUcontextRestore(void):&#160;system_stm32wb0x.c'],['../group__STM32WL3x__System__Private__FunctionPrototypes.html#gae9b3904e0416186c5a0b77a7ab4de3fc',1,'CPUcontextRestore(void):&#160;system_stm32wl3x.c']]],
+  ['csi_5fvalue_68',['CSI_VALUE',['../stm32h7xx__hal__conf__default_8h.html#a4dcbff36a4b1cfd045c01d59084255d0',1,'stm32h7xx_hal_conf_default.h']]],
+  ['cyan_69',['CYAN',['../classRGB__LED__TLC59731.html#a3d2a4b94806e0201cf7cfe3b14094258',1,'RGB_LED_TLC59731']]]
 ];

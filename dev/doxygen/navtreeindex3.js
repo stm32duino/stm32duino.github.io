@@ -1,7 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"group__STM32WB0x__System__Private__Defines.html":[1,4,20,2],
-"group__STM32WB0x__System__Private__Defines.html#ga40e1495541cbb4acbe3f1819bd87a9fe":[1,4,20,2,4],
 "group__STM32WB0x__System__Private__Defines.html#ga47b0f6a6ea4576df9b8149b95c0f6d3b":[1,4,20,2,2],
 "group__STM32WB0x__System__Private__Defines.html#ga93d858ea51c6e0b0ec24016bea75c6c3":[1,4,20,2,1],
 "group__STM32WB0x__System__Private__Defines.html#gade147ac7a3269e143f96952174a20fd1":[1,4,20,2,0],
@@ -120,8 +118,8 @@ var NAVTREEINDEX3 =
 "hierarchy.html":[2,2],
 "hooks_8c.html":[3,0,0,0,8],
 "hooks_8c.html#a1e1fbdfc1b8e6c5b37a637cd1ff3c8f5":[3,0,0,0,8,0],
-"hw__config_8h.html":[3,0,1,2,0,5],
-"hw__config_8h.html#addc3721653d423bdadd858652536bc89":[3,0,1,2,0,5,0],
+"hw__config_8h.html":[3,0,1,2,0,4],
+"hw__config_8h.html#addc3721653d423bdadd858652536bc89":[3,0,1,2,0,4,0],
 "i2c_scanner_8ino-example.html":[4,7],
 "index.html":[],
 "index.html":[0],
@@ -138,11 +136,11 @@ var NAVTREEINDEX3 =
 "interrupt_8cpp.html#a8c2eae415fa3a6c7a9ea8000816403b4":[3,0,0,0,1,0,11],
 "interrupt_8cpp.html#ab5a1d9e9c8ef50e0cb9ddb5745a20a14":[3,0,0,0,1,0,4],
 "interrupt_8cpp.html#aef52a8e0325fb2959a5d0c9b3acbcbc2":[3,0,0,0,1,0,8],
-"interrupt_8h.html":[3,0,1,2,0,6],
-"interrupt_8h.html#a047a850bf04dfaeb97cbcb506e6b01fa":[3,0,1,2,0,6,2],
-"interrupt_8h.html#a8c2eae415fa3a6c7a9ea8000816403b4":[3,0,1,2,0,6,3],
-"interrupt_8h.html#abefea67335358d2ec3beefd042d29b96":[3,0,1,2,0,6,0],
-"interrupt_8h.html#af1ad4c4a8c1bbf4e6d70bfacb1d96aab":[3,0,1,2,0,6,1],
+"interrupt_8h.html":[3,0,1,2,0,5],
+"interrupt_8h.html#a047a850bf04dfaeb97cbcb506e6b01fa":[3,0,1,2,0,5,2],
+"interrupt_8h.html#a8c2eae415fa3a6c7a9ea8000816403b4":[3,0,1,2,0,5,3],
+"interrupt_8h.html#abefea67335358d2ec3beefd042d29b96":[3,0,1,2,0,5,0],
+"interrupt_8h.html#af1ad4c4a8c1bbf4e6d70bfacb1d96aab":[3,0,1,2,0,5,1],
 "itoa_8c.html":[3,0,0,0,9],
 "itoa_8c.html#a18d222c5ed68775a85ea6ca52ab9069d":[3,0,0,0,9,2],
 "itoa_8c.html#a3cffa15e12ce770233c8d1a9fc95364d":[3,0,0,0,9,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX3 =
 "stm32f0xx__hal__conf__default_8h.html#a47f01e5e3f2edfa94bf74c08835f3875":[3,0,2,2,0,4],
 "stm32f0xx__hal__conf__default_8h.html#a4872023e65449c0506aac3ea6bec99e9":[3,0,2,2,0,9],
 "stm32f0xx__hal__conf__default_8h.html#a631dea7b230e600555f979c62af1de21":[3,0,2,2,0,0],
-"stm32f0xx__hal__conf__default_8h.html#a68ecbc9b0a1a40a1ec9d18d5e9747c4f":[3,0,2,2,0,1]
+"stm32f0xx__hal__conf__default_8h.html#a68ecbc9b0a1a40a1ec9d18d5e9747c4f":[3,0,2,2,0,1],
+"stm32f0xx__hal__conf__default_8h.html#a7bbb9d19e5189a6ccd0fb6fa6177d20d":[3,0,2,2,0,8],
+"stm32f0xx__hal__conf__default_8h.html#a83f109da654b670743786c6a45284b96":[3,0,2,2,0,5]
 };

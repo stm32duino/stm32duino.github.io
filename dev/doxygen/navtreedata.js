@@ -59,11 +59,11 @@ var NAVTREEINDEX =
 [
 "Arduino_8h.html",
 "classTwoWire.html#a5617208626f8d3bfe70d8033cf34fa0b",
-"globals_m.html",
-"group__STM32WB0x__System__Private__Defines.html",
-"stm32f0xx__hal__conf__default_8h.html#a7bbb9d19e5189a6ccd0fb6fa6177d20d",
-"stm32wb0x__hal__conf__default_8h.html#aae550dad9f96d52cfce5e539adadbbb4",
-"twi_8h.html#aa8cf2eb929a5172f606a444099c6e447a208fe5137c571cb6103bb601a5f1b451"
+"globals_o.html",
+"group__STM32WB0x__System__Private__Defines.html#ga47b0f6a6ea4576df9b8149b95c0f6d3b",
+"stm32f0xx__hal__conf__default_8h.html#a85e6fc812dc26f7161a04be2568a5462",
+"stm32wb0x__hal__conf__default_8h.html#acc33abd5393affd16cc4a1397839dfe4",
+"twi_8h.html#aa8cf2eb929a5172f606a444099c6e447a2e4932a1868432bff23103fac0127fdc"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

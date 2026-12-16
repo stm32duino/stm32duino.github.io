@@ -774,10 +774,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#core-callback" class="md-nav__link">
+  <a href="#yield-hook" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Callback
+        yield() hook
       
     </span>
   </a>
@@ -3217,10 +3217,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#core-callback" class="md-nav__link">
+  <a href="#yield-hook" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Callback
+        yield() hook
       
     </span>
   </a>
@@ -3655,25 +3655,31 @@
 <span class="cm">/* Do something for core version greater than 1.5.0 */</span>
 <span class="cp">#endif</span>
 </code></pre></div>
-<h3 id="core-callback">Core Callback</h3>
-<p>CoreCallback functions allows to register a callback function called in the loop of the <code>main()</code> function.
-If you need to call as often as possible a function to update your system and you want to be sure this function to be called, you can add it to the callback list. Otherwise, your function should be called inside the <code>loop()</code> function of
-the sketch.</p>
+<h3 id="yield-hook">yield() hook</h3>
+<p><code>delay()</code> calls <code>yield()</code> repeatedly while it waits. By default, <code>yield()</code> is an empty weak function defined in <a href="https://github.com/stm32duino/Arduino_Core_STM32/blob/main/cores/arduino/hooks.c"><code>hooks.c</code></a>. A sketch or a library can override it, to run a function while the sketch waits: for example to poll a communication stack or to run a cooperative scheduler.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">myUpdate</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="cm">/* Update your system */</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">yield</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">myUpdate</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">myUpdate</span><span class="p">();</span>
+<span class="w">  </span><span class="cm">/* ... */</span>
+<span class="p">}</span>
+</code></pre></div>
 <ul>
-<li>
-<p><code>void registerCoreCallback(void (*func)(void))</code>: register a callback function
-<em>Params</em> <code>func</code> pointer to the callback function</p>
-</li>
-<li>
-<p><code>void unregisterCoreCallback(void (*func)(void))</code>: unregister a callback function
-<em>Params</em> <code>func</code> pointer to the callback function</p>
-</li>
+<li><code>yield()</code> is only called by <code>delay()</code>: not by <code>delayMicroseconds()</code>, nor while <code>loop()</code> runs without calling <code>delay()</code>. Call the function from <code>loop()</code> too if it must also run when the sketch does not wait, as in the example above.</li>
+<li><code>yield()</code> can be called before <code>setup()</code>, and even before the global C++ objects are constructed: for example, the core calls <code>delay()</code> while USB re-enumerates at start-up. Make it safe to call at any time.</li>
+<li>Keep it short, and do not call <code>delay()</code> from it (infinite recursion).</li>
+<li>Only one <code>yield()</code> can be defined in the whole application. In a library C++ file, include <code>Arduino.h</code> before defining it, so it gets the C linkage of its declaration.</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>By default, the core callback feature is disabled, to enable it <code>CORE_CALLBACK</code> must be defined.</p>
-</div>
-<p><a href="../customization/Customize-build-options-using-build_opt.h/"><code>build_opt.h</code></a> can be used to define it by adding <code>-DCORE_CALLBACK</code>.</p>
+<p>For a function that must run at a fixed rate whatever the sketch does, use a <a href="../HardwareTimer-library/"><code>HardwareTimer</code></a> callback instead.</p>
 <h3 id="critical-section">Critical section</h3>
 <p><a href="https://github.com/stm32duino/Arduino_Core_STM32/blob/main/libraries/SrcWrapper/inc/stm32_def.h"><code>stm32_def.h</code></a> provides two helpers to enter and exit a short critical section by masking the interrupts (PRIMASK):</p>
 <ul>

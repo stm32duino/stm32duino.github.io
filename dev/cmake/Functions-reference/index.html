@@ -3041,7 +3041,6 @@ Each insight keyword is optional; even when provided, they are not built by defa
 <span class="w">  </span><span class="s">[LTO]</span>
 <span class="w">  </span><span class="s">[NO_RELATIVE_MACRO]</span>
 <span class="w">  </span><span class="s">[UNDEF_NDEBUG]</span>
-<span class="w">  </span><span class="s">[CORE_CALLBACK]</span>
 <span class="w">  </span><span class="s">[OPTIMIZATION</span><span class="w"> </span><span class="s">&lt;optLevel&gt;]</span>
 <span class="w">  </span><span class="s">[BUILD_OPT</span><span class="w"> </span><span class="s">&lt;path_to_build.opt&gt;]</span>
 <span class="w">  </span><span class="s">[DISABLE_HAL_MODULES</span><span class="w"> </span><span class="s">&lt;modules...&gt;]</span>
@@ -3057,8 +3056,7 @@ All the keywords are optional; the default behavior is selected on fallback. The
 <li>DEBUG_SYMBOLS: add <code>-g</code> to GCC (for debug);</li>
 <li>LTO: enable Link-Time Optimizations (<code>-flto</code>);</li>
 <li>NO_RELATIVE_MACRO: make <code>__FILE__</code> yield absolute paths; the default is the oppisite, for size and security reasons;</li>
-<li>UNDEF_NDEBUG: do not define the <code>NDEBUG</code> macro; use this keyword for debug builds;</li>
-<li>CORE_CALLBACK: define the <code>CORE_CALLBACK</code> macro; read about use cases <a href="../../API/#core-callback">here</a>.</li>
+<li>UNDEF_NDEBUG: do not define the <code>NDEBUG</code> macro; use this keyword for debug builds.</li>
 </ul>
 <p>Keywords that take a single argument:</p>
 <ul>

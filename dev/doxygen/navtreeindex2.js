@@ -1,7 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"globals_m.html":[3,1,0,11],
-"globals_n.html":[3,1,0,12],
 "globals_o.html":[3,1,0,13],
 "globals_p.html":[3,1,0,14],
 "globals_r.html":[3,1,0,15],
@@ -249,5 +247,7 @@ var NAVTREEINDEX2 =
 "group__STM32U5xx__System__Private__Macros.html":[1,4,19,3],
 "group__STM32U5xx__System__Private__TypesDefinitions.html":[1,4,19,1],
 "group__STM32U5xx__System__Private__Variables.html":[1,4,19,4],
-"group__STM32U5xx__system.html":[1,4,19]
+"group__STM32U5xx__system.html":[1,4,19],
+"group__STM32WB0x__System__Private__Defines.html":[1,4,20,2],
+"group__STM32WB0x__System__Private__Defines.html#ga40e1495541cbb4acbe3f1819bd87a9fe":[1,4,20,2,4]
 };
