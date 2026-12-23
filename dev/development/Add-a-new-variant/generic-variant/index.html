@@ -2243,6 +2243,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../customization/Linker-script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker Script
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2878,7 +2906,7 @@ get help on the <strong>Clock Configuration</strong> tab and refer to the mcu do
 <p class="admonition-title">Important</p>
 <p>In order to have a common linker script for all MCU the <code>RAM</code> and <code>FLASH</code> definitions have to be updated.</p>
 </div>
-<p>As the linker script is preprocessed it is possible to use some definitions based on board entry and defined by the <a href="https://github.com/stm32duino/Arduino_Core_STM32/blob/main/platform.txt"><code>platform.txt</code></a>.</p>
+<p>The linker script can use symbols set from the board entry and defined by the <a href="https://github.com/stm32duino/Arduino_Core_STM32/blob/main/platform.txt"><code>platform.txt</code></a>.</p>
 <div class="highlight"><pre><span></span><code>-Wl,--defsym=LD_FLASH_OFFSET={build.flash_offset} -Wl,--defsym=LD_MAX_SIZE={upload.maximum_size} -Wl,--defsym=LD_MAX_DATA_SIZE={upload.maximum_data_size}
 </code></pre></div>
 <p>With:</p>
@@ -2887,6 +2915,7 @@ get help on the <strong>Clock Configuration</strong> tab and refer to the mcu do
 <li><code>LD_MAX_DATA_SIZE</code>: RAM size</li>
 <li><code>LD_MAX_SIZE</code>: Flash size</li>
 </ul>
+<p>See <a href="../../../customization/Linker-script/">Linker script</a> for how the script is selected and what depends on these values.</p>
 <p>Edit the <code>ldscript.ld</code> file accordingly:</p>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>/* Memories definition */
 <span class="w"> </span>MEMORY
